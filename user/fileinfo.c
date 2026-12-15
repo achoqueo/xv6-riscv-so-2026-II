@@ -1,3 +1,5 @@
+// Comando fileinfo - Entregable 3 (Gestion de archivos en xv6)
+// Consulta metadatos del inodo mediante fstat() y calcula bloques estimados.
 #include "kernel/types.h"
 #include "kernel/stat.h"
 #include "kernel/fs.h"

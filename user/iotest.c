@@ -1,3 +1,5 @@
+// Programa experimental iotest - Entregable 3 (Entrada/Salida en xv6)
+// Compara llamadas al sistema y ticks usando buferes de 1, 128 y 1024 bytes.
 #include "kernel/types.h"
 #include "kernel/stat.h"
 #include "kernel/fcntl.h"
