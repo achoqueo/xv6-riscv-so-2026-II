@@ -80,3 +80,24 @@ kalloc(void)
     memset((char *)r, 5, PGSIZE); // fill with junk
   return (void *)r;
 }
+
+
+//Se encarga de contar los marcos de pagina que estàn disponibles en la memoria fisica
+//recorriendo la lista de marcos libres
+
+uint64
+contar_marcos_libres(void)
+{
+  struct run *r;
+  uint64 cantidad = 0;
+
+  acquire(&kmem.lock);
+
+  for (r = kmem.freelist; r != 0; r = r->next) {
+    cantidad++;
+  }
+
+  release(&kmem.lock);
+
+  return cantidad;
+}
