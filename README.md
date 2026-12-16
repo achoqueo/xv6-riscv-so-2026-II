@@ -1,0 +1,138 @@
+# Sistemas Operativos - Evaluación de Producto U02
+
+## 1. Información general
+
+- Universidad Nacional Jorge Basadre Grohmann
+- Escuela Profesional de Ingeniería en Informática y Sistemas
+- Asignatura: Sistemas Operativos
+- Ciclo: VI
+- Semestre: 2026-II
+
+## 2. Integrantes
+
+| Integrante | Responsabilidad |
+|---|---|
+| Alison Khiara FLores Hallasi | Gestión de memoria |
+| Patricia Mireya Aduvire Huanca | Gestión y planificación de procesos |
+| Alexandra Valeria Choque Onofre | Gestión de archivos y entrada/salida |
+
+## 3. Descripción del proyecto
+
+El proyecto consiste en analizar y ampliar las funcionalidades
+del sistema operativo educativo xv6 para la arquitectura RISC-V,
+aplicando los conocimientos de gestión de memoria, planificación
+de procesos, gestión de archivos, entrada/salida, seguridad
+y protección.
+
+## 4. Identificación del código fuente original
+
+El proyecto utiliza como base el sistema operativo educativo
+xv6 desarrollado por el Massachusetts Institute of Technology
+(MIT).
+
+### Repositorio oficial
+
+https://github.com/mit-pdos/xv6-riscv
+
+### Commit original de referencia
+
+`fa2ddcb7ca87a77af579380a6eafd5aff163b44f`
+
+### Commit base del repositorio grupal
+
+`37e3dc35a6dcd79b8ee4e6ad470048de1129872b`
+
+### Verificación del código fuente
+
+Se compararon ambas revisiones mediante los siguientes comandos:
+
+```bash
+git diff --name-status fa2ddcb7 37e3dc3
+git diff --stat fa2ddcb7 37e3dc3 -- kernel user mkfs Makefile
+```
+
+La comparación permitió comprobar que los directorios kernel,
+user, mkfs y el archivo Makefile presentan contenidos idénticos.
+
+La única diferencia identificada corresponde a la ausencia
+del archivo .github/workflows/test.yml en la revisión base
+del repositorio grupal.
+
+## 5. Requisitos de software
+
+- Ubuntu 24.04 LTS o entorno compatible.
+- Git.
+- GNU Make.
+- GCC para RISC-V.
+- QEMU 7.2 o superior.
+- GDB Multiarch.
+
+### Instalación de herramientas
+
+```bash
+sudo apt update
+sudo apt install git build-essential gdb-multiarch \
+qemu-system-misc gcc-riscv64-linux-gnu \
+binutils-riscv64-linux-gnu bc
+```
+
+## 6. Compilación y ejecución
+
+### Clonar el repositorio
+
+```bash
+git clone https://github.com/achoqueo/xv6-riscv-so-2026-II.git
+cd xv6-riscv-so-2026-II
+```
+
+### Compilar el sistema operativo
+
+```bash
+make
+```
+
+### Ejecutar xv6
+
+```bash
+make qemu
+```
+
+### Salir del emulador
+
+Presionar Ctrl + A y posteriormente X.
+
+También se puede acceder al monitor de QEMU mediante
+Ctrl + A, seguido de C, y ejecutar quit.
+
+## 7. Funcionalidades
+
+### 7.1. Gestión de memoria
+
+| Comando | Descripción |
+|---|---|
+| meminfo | Consulta las estadísticas de memoria física y virtual. |
+| memtest | Realiza pruebas de asignación, escritura, liberación y validación de memoria. |
+
+Ejecutar dentro de xv6:
+
+```bash
+meminfo
+```
+
+```bash
+memtest
+```
+
+Mientras la implementación se encuentre en desarrollo,
+utilizar la rama feat/gestion-memoria antes de compilar.
+
+### 7.2. Gestión y planificación de procesos
+
+### 7.3. Gestión de archivos y entrada/salida
+
+## 8. Licencia y autoría
+
+El presente proyecto conserva la licencia y los avisos
+de autoría del código fuente original de xv6.
+
+Consultar el archivo LICENSE del repositorio.
