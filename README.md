@@ -12,7 +12,7 @@
 
 | Integrante | Responsabilidad |
 |---|---|
-| Alison Khiara FLores Hallasi | Gestión de memoria |
+| Alison Khiara Flores Hallasi | Gestión de memoria |
 | Patricia Mireya Aduvire Huanca | Gestión y planificación de procesos |
 | Alexandra Valeria Choque Onofre | Gestión de archivos y entrada/salida |
 
@@ -47,6 +47,8 @@ https://github.com/mit-pdos/xv6-riscv
 Se compararon ambas revisiones mediante los siguientes comandos:
 
 ```bash
+
+git fetch https://github.com/mit-pdos/xv6-riscv.git riscv
 git diff --name-status fa2ddcb7 37e3dc3
 git diff --stat fa2ddcb7 37e3dc3 -- kernel user mkfs Makefile
 ```
@@ -125,6 +127,16 @@ memtest
 
 Mientras la implementación se encuentre en desarrollo,
 utilizar la rama feat/gestion-memoria antes de compilar.
+
+#### Documentación técnica
+
+La descripción de la implementación, los experimentos
+realizados, las evidencias de funcionamiento y el análisis
+de resultados se encuentran disponibles en el siguiente
+documento:
+
+[Documentación de gestión de memoria](docs/memoria/memoria.md)
+
 
 ### 7.2. Gestión y planificación de procesos
 
