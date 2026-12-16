@@ -53,6 +53,13 @@ main(void)
         getpid(), uptime() - comienzo
       };
 
+      uint64 esperado = (uint64)ITERACIONES * (ITERACIONES - 1) / 2;
+
+      if (suma != esperado) {
+        printf("Erro: suma incorrecta\n");
+        exit(1);
+      }
+
       // Enviar PID y tiempo al padre
       write(fin[1], resultado, sizeof(resultado));
       close(fin[1]);
@@ -114,6 +121,8 @@ main(void)
     wait(0);
 
   printf("Tiempo total: %d ticks\n", total);
+  printf("Suma verificada en los tres hijos: %lu\n",
+       (uint64)ITERACIONES * (ITERACIONES - 1) / 2);
 
   exit(0);
 }
