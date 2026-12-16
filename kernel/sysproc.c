@@ -8,6 +8,7 @@
 #include "vm.h"
 #include "meminfo.h"
 
+#include "psinfo.h"
 
 uint64
 sys_exit(void)
@@ -147,4 +148,28 @@ sys_getmeminfo(void)
     return -1;
 
   return 0;
+}
+
+uint64
+sys_psinfo(void)
+{
+  uint64 addr;
+  int max;
+
+  // Obtener los parametros enviados por el usuario
+  argaddr(0, &addr);
+  argint(1, &max);
+
+  // Validar direccion y cantidad de procesos
+  if (addr == 0 || max <= 0 || max > NPROC)
+    return -1;
+
+  // Verificar los limites de la memoria del proceso
+  if (addr >= myproc()->sz ||
+      (uint64)max * sizeof(struct psinfo_entry) >
+      myproc()->sz - addr)
+    return -1;
+
+  // Obtener la informacion de los procesos
+  return getpsinfo(addr, max);
 }

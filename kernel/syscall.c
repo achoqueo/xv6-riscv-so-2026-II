@@ -104,6 +104,7 @@ extern uint64 sys_mkdir(void);
 extern uint64 sys_close(void);
 extern uint64 sys_sync(void);
 extern uint64 sys_getmeminfo(void);
+extern uint64 sys_psinfo(void);
 
 // An array mapping syscall numbers from syscall.h
 // to the function that handles the system call.
@@ -133,6 +134,7 @@ static uint64 (*syscalls[])(void) = {
   [SYS_sync]    = sys_sync,
   [SYS_getmeminfo]    = sys_getmeminfo,
 
+  [SYS_psinfo]  = sys_psinfo,
   // clang-format on
 };
 

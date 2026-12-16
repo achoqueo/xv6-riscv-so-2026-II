@@ -2,6 +2,7 @@
 
 struct stat;
 struct meminfo;
+struct psinfo_entry;
 
 // system calls
 int fork(void);
@@ -27,6 +28,7 @@ int pause(int);
 int uptime(void);
 int sync(void);
 int getmeminfo(struct meminfo *, int);
+int psinfo(struct psinfo_entry *, int);
 
 // ulib.c
 int stat(const char *, struct stat *);

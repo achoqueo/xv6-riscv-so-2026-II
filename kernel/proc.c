@@ -5,6 +5,7 @@
 #include "spinlock.h"
 #include "proc.h"
 #include "defs.h"
+#include "psinfo.h"
 
 struct cpu cpus[NCPU];
 
@@ -124,6 +125,7 @@ allocproc(void)
 found:
   p->pid = allocpid();
   p->state = USED;
+  p->dispatches = 0; // Inicializar contador de despachos
 
   // Allocate a trapframe page.
   if ((p->trapframe = (struct trapframe *)kalloc()) == 0) {
@@ -163,6 +165,7 @@ freeproc(struct proc *p)
   p->pagetable = 0;
   p->sz = 0;
   p->pid = 0;
+  p->dispatches = 0; // Limpiar contador del proceso
   p->name[0] = 0;
   p->chan = 0;
   p->killed = 0;
@@ -449,6 +452,7 @@ scheduler(void)
         // to release its lock and then reacquire it
         // before jumping back to us.
         p->state = RUNNING;
+        p->dispatches++; // Incrementar contador de despachos
         c->proc = p;
         swtch(&c->context, &p->context);
 
@@ -700,4 +704,51 @@ procdump(void)
     printk("%d %s %s", p->pid, state, p->name);
     printk("\n");
   }
+}
+
+// Obtener informacion de los procesos activos
+int
+getpsinfo(uint64 addr, int max)
+{
+  struct proc *p;
+  int count = 0;
+
+  // Recorrer la tabla de procesos
+  for (p = proc; p < &proc[NPROC]; p++) {
+    struct psinfo_entry info = {0};
+
+    // Proteger los datos del proceso
+    acquire(&p->lock);
+
+    // Ignorar espacios sin procesos
+    if (p->state == UNUSED) {
+      release(&p->lock);
+      continue;
+    }
+
+    // Comprobar la capacidad del buffer
+    if (count >= max) {
+      release(&p->lock);
+      return -1;
+    }
+
+    // Obtener los datos del proceso
+    info.pid = p->pid;
+    info.state = p->state;
+    info.dispatches = p->dispatches;
+    safestrcpy(info.name, p->name, sizeof(info.name));
+
+    release(&p->lock);
+
+    // Copiar los datos al espacio de usuario
+    if (copyout(myproc()->pagetable,
+                myproc()->sz,
+                addr + count * sizeof(info),
+                (char *)&info, sizeof(info)) < 0)
+      return -1;
+
+    count++;
+  }
+
+  return count;
 }

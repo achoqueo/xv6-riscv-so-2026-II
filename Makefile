@@ -153,7 +153,9 @@ UPROGS=\
 	$U/_sync\
 	$U/_meminfo\
 	$U/_memtest\
-
+        $U/_psinfo\
+        $U/_cpuwork\
+        $U/_psinfotest\
 
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)
