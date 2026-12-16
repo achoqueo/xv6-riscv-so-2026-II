@@ -6,6 +6,8 @@
 #include "spinlock.h"
 #include "proc.h"
 #include "vm.h"
+#include "meminfo.h"
+
 
 uint64
 sys_exit(void)
@@ -109,4 +111,40 @@ sys_uptime(void)
   xticks = ticks;
   release(&tickslock);
   return xticks;
+}
+
+// Obtiene la informacion de memoria fisica y virtual
+// del sistema y del proceso actual.
+uint64
+sys_getmeminfo(void)
+{
+  struct meminfo info = {0};
+  struct proc *p = myproc();
+  uint64 direccion;
+  int tamBuffer;
+
+  // Obtener los parametros del usuario
+  argaddr(0, &direccion);
+  argint(1, &tamBuffer);
+
+  // Validar la direccion y el tamano del buffer
+  if (direccion == 0 || tamBuffer < (int)sizeof(info))
+    return -1;
+
+  // Verificar los limites de memoria del proceso
+  if (direccion >= p->sz || sizeof(info) > p->sz - direccion)
+    return -1;
+
+  // Obtener la informacion de memoria
+  info.tamPagina = PGSIZE;
+  info.marcosLibres = contar_marcos_libres();
+  info.memoriaLibre = info.marcosLibres * info.tamPagina;
+  info.memoriaProceso = p->sz;
+
+  // Transferir la informacion al espacio de usuario
+  if (copyout(p->pagetable, p->sz, direccion,
+              (char *)&info, sizeof(info)) < 0)
+    return -1;
+
+  return 0;
 }
