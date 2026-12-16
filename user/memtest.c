@@ -105,6 +105,99 @@ prueba_memoria(int cantidadPaginas)
     printf("Se observa una variacion en los marcos libres\n");
 }
 
+// Comparar el resultado obtenido con el resultado esperado
+static int
+verificar_resultado(const char *prueba, int resultado, int esperado)
+{
+  printf("\n%s\n", prueba);
+  printf("Resultado esperado : %d\n", esperado);
+  printf("Resultado obtenido : %d\n", resultado);
+
+  if (resultado == esperado) {
+    printf("Estado             : CORRECTO\n");
+    return 1;
+  }
+
+  printf("Estado             : INCORRECTO\n");
+  return 0;
+}
+
+// Evaluar la validacion de parametros de getmeminfo
+static void
+pruebas_seguridad(void)
+{
+  struct meminfo info;
+  struct meminfo *direccionInvalida;
+  int tamBuffer = sizeof(info);
+  int resultado;
+  int correctas = 0;
+  uint64 limite;
+
+  printf("\n========================================\n");
+  printf("PRUEBAS DE SEGURIDAD Y PROTECCION\n");
+  printf("========================================\n");
+
+  // Prueba 1: consulta con parametros validos
+  resultado = getmeminfo(&info, tamBuffer);
+
+  correctas += verificar_resultado(
+    "1. Consulta valida inicial", resultado, 0);
+
+  if (resultado != 0)
+    exit(1);
+
+  limite = info.memoriaProceso;
+
+  // Prueba 2: puntero nulo
+  resultado = getmeminfo(0, tamBuffer);
+
+  correctas += verificar_resultado(
+    "2. Puntero nulo", resultado, -1);
+
+  // Prueba 3: buffer insuficiente
+  resultado = getmeminfo(&info, tamBuffer - 1);
+
+  correctas += verificar_resultado(
+    "3. Buffer insuficiente", resultado, -1);
+
+  // Prueba 4: tamano negativo
+  resultado = getmeminfo(&info, -1);
+
+  correctas += verificar_resultado(
+    "4. Tamano negativo", resultado, -1);
+
+  // Prueba 5: direccion fuera del espacio del proceso
+  direccionInvalida = (struct meminfo *)limite;
+  resultado = getmeminfo(direccionInvalida, tamBuffer);
+
+  correctas += verificar_resultado(
+    "5. Direccion fuera del espacio del proceso", resultado, -1);
+
+  // Prueba 6: espacio restante insuficiente
+  direccionInvalida = (struct meminfo *)(limite - sizeof(uint64));
+  resultado = getmeminfo(direccionInvalida, tamBuffer);
+
+  correctas += verificar_resultado(
+    "6. Espacio restante insuficiente", resultado, -1);
+
+  // Prueba 7: comprobar el funcionamiento posterior
+  resultado = getmeminfo(&info, tamBuffer);
+
+  correctas += verificar_resultado(
+    "7. Consulta valida final", resultado, 0);
+
+  // Resumen de las pruebas
+  printf("\nRESUMEN DE SEGURIDAD\n");
+  printf("Total de pruebas    : 7\n");
+  printf("Pruebas correctas   : %d\n", correctas);
+  printf("Pruebas incorrectas : %d\n", 7 - correctas);
+
+  if (correctas == 7)
+    printf("Todas las pruebas fueron satisfactorias\n");
+  else
+    exit(1);
+}
+
 int
 main(void)
 {
@@ -115,6 +208,9 @@ main(void)
 
   // Segundo experimento con 16 paginas
   prueba_memoria(16);
+
+  //validacion de parametro y proteccion de memoria
+  pruebas_seguridad();
 
   exit(0);
 }
