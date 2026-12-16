@@ -125,9 +125,6 @@ meminfo
 memtest
 ```
 
-Mientras la implementación se encuentre en desarrollo,
-utilizar la rama feat/gestion-memoria antes de compilar.
-
 #### Documentación técnica
 
 La descripción de la implementación, los experimentos
@@ -140,7 +137,106 @@ documento:
 
 ### 7.2. Gestión y planificación de procesos
 
+Este módulo permite consultar información de los procesos
+y analizar el comportamiento del planificador de xv6
+mediante la ejecución de procesos concurrentes.
+
+| Comando | Descripción |
+|---|---|
+| psinfo | Muestra el identificador, nombre, estado y cantidad de despachos de los procesos. |
+| cpuwork | Ejecuta tres procesos hijos con una carga de trabajo computacional y registra los tiempos y despachos. |
+| psinfotest | Realiza pruebas de seguridad y validación de parámetros de la llamada al sistema psinfo. |
+
+#### Ejecución de los programas
+
+Ejecutar los siguientes comandos dentro de xv6.
+
+```bash
+psinfo
+cpuwork
+psinfotest
+```
+
+#### Experimentación con diferentes cantidades de procesadores
+
+Desde la terminal de Ubuntu, iniciar xv6 con un procesador.
+
+```bash
+make qemu CPUS=1
+```
+
+Ejecutar dentro de xv6.
+
+```bash
+cpuwork
+cpuwork
+cpuwork
+```
+
+Salir del emulador e iniciar nuevamente xv6 con tres procesadores.
+
+```bash
+make qemu CPUS=3
+```
+
+Ejecutar nuevamente dentro de xv6.
+
+```bash
+cpuwork
+cpuwork
+cpuwork
+```
+
+Comparar los tiempos registrados en ticks y la cantidad de
+despachos de los procesos en ambas configuraciones.
+
+Los tiempos pueden variar entre ejecuciones. Un registro de
+cero ticks indica que el contador consultado no avanzó durante
+el intervalo medido.
+
 ### 7.3. Gestión de archivos y entrada/salida
+
+Este módulo permite consultar los atributos de los archivos
+y experimentar con operaciones de lectura y escritura
+utilizando diferentes tamaños de búfer.
+
+| Comando | Descripción |
+|---|---|
+| fileinfo | Consulta los atributos de un archivo y estima la cantidad de bloques de datos utilizados. |
+| iotest | Compara las operaciones de lectura y escritura utilizando diferentes tamaños de búfer. |
+
+#### Consulta de información de archivos
+
+Ejecutar dentro de xv6.
+
+```bash
+fileinfo README
+```
+
+El programa muestra el tipo de archivo, número de inodo,
+tamaño en bytes, cantidad de enlaces, tamaño de bloque
+y cantidad estimada de bloques de datos.
+
+#### Creación y consulta de un archivo
+
+```bash
+echo Sistemas Operativos > datos.txt
+fileinfo datos.txt
+```
+
+#### Experimentación de entrada y salida
+
+```bash
+iotest
+```
+
+El programa realiza operaciones de escritura y lectura
+sobre un archivo temporal de 4096 bytes, utilizando
+búferes de 1, 128 y 1024 bytes.
+
+Se registra la cantidad de llamadas de lectura y escritura,
+así como el tiempo transcurrido en ticks para cada tamaño
+de búfer.
 
 ## 8. Licencia y autoría
 
